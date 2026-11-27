@@ -1,0 +1,217 @@
+/*. VARIÁVEIS: cores definidas uma vez e reutilizadas no arquivo todo. */
+:root {
+    --verde: #163c2b;
+    --verde-claro: #2e7d4f;
+    --vermelho: #a42630;
+    --vermelho-escuro: #7c1922;
+    --creme: #faf6ee;
+    --dourado: #c9962b;
+    --borda: #e1ded5;
+}
+
+/*. CONFIGURAÇÕES GERAIS: box-sizing inclui bordas e padding na largura. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; /* Evita que o menu fixo cubra os títulos. */ }
+body {
+    margin: 0; /* Remove a margem padrão do navegador. */
+    font-family: Arial, sans-serif;
+    background-color: var(--creme);
+    color: #26352c;
+    line-height: 1.5;
+}
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
+
+/*. CABEÇALHO: degradê verde com a logo em destaque. */
+header, footer {
+    background-color: var(--verde);
+    color: white;
+    text-align: center;
+    padding: 24px;
+}
+header {
+    background: linear-gradient(160deg, #0e2a1d 0%, var(--verde) 60%, #1f5a3f 100%);
+    padding: 36px 24px 28px;
+    border-bottom: 4px solid var(--vermelho);
+}
+header img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--dourado);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+}
+header h1 { margin: 12px 0 4px; font-size: 2.6rem; letter-spacing: 1px; }
+.subtitulo { margin: 0; color: #e8dfc8; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; }
+
+/*. NAVEGAÇÃO: position sticky deixa o menu preso no topo ao rolar. */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex; /* Coloca os links lado a lado. */
+    justify-content: center;
+    flex-wrap: wrap; /* Permite quebra de linha em telas menores. */
+    gap: 8px 28px;
+    padding: 12px;
+    background-color: var(--verde);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+}
+nav a { color: white; text-decoration: none; font-weight: bold; padding: 4px 2px; border-bottom: 2px solid transparent; }
+nav a:hover { border-bottom-color: var(--dourado); }
+
+/* . CONTEÚDO: max-width evita linhas muito largas; auto centraliza. */
+main { max-width: 1100px; margin: auto; padding: 24px; }
+section { margin-bottom: 40px; }
+h2 { color: var(--verde); margin-top: 0; font-size: 1.9rem; }
+h2::after { /* Traço decorativo embaixo dos títulos. */
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-top: 6px;
+    background: var(--vermelho);
+}
+.introducao { text-align: center; padding: 20px 0; }
+.introducao h2::after { margin-left: auto; margin-right: auto; }
+.destaque { display: inline-block; background: #f1e6c8; border-radius: 20px; padding: 4px 16px; font-size: .9rem; }
+.dica { margin-top: 0; color: #5b665f; }
+
+/* . CAMPOS E FILTROS */
+.filtros { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+.filtros label { flex: 1 1 220px; font-weight: bold; font-size: .9rem; }
+input[type="search"], input[type="text"], input[type="number"], select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px;
+    border: 1px solid #b8c0b8;
+    border-radius: 6px;
+    font: inherit; /* Usa a fonte definida no body. */
+    font-weight: normal;
+    background: white;
+}
+input[type="search"]:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus, button:focus-visible {
+    outline: 3px solid rgba(201, 150, 43, .6); /* Destaque para quem navega pelo teclado. */
+    border-color: var(--dourado);
+}
+#resultado { color: #5b665f; font-size: .9rem; }
+
+/*. CARTÕES: Grid organiza as pizzas em colunas automaticamente. */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 16px;
+}
+.cartao, .painel {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+.cartao { display: flex; flex-direction: column; border-top: 5px solid var(--vermelho); transition: transform .15s, box-shadow .15s; }
+.cartao:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, .12); }
+.cartao h3 { margin: 8px 0; font-size: 1.2rem; color: var(--verde); }
+.cartao p { flex-grow: 1; margin: 0 0 16px; font-size: .92rem; color: #4b5750; }
+.cartao small { font-weight: bold; text-transform: uppercase; letter-spacing: 1px; font-size: .72rem; color: var(--vermelho); }
+/* Cada categoria tem uma cor diferente na borda e na etiqueta. */
+.cartao[data-categoria="Especiais"] { border-top-color: var(--dourado); }
+.cartao[data-categoria="Especiais"] small { color: #9a6f12; }
+.cartao[data-categoria="Premium"] { border-top-color: #2b2b2b; }
+.cartao[data-categoria="Premium"] small { color: #2b2b2b; }
+.cartao[data-categoria="Vegetarianas"] { border-top-color: var(--verde-claro); }
+.cartao[data-categoria="Vegetarianas"] small { color: var(--verde-claro); }
+.cartao[data-categoria="Doces"] { border-top-color: #c2577a; }
+.cartao[data-categoria="Doces"] small { color: #c2577a; }
+#formPizza { margin-top: 20px; }
+#formPizza h3, #pedido h2 { margin-top: 0; }
+
+/*. BOTÕES: hover altera a cor ao passar o mouse. */
+button {
+    background: var(--vermelho);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+}
+button:hover { background: var(--vermelho-escuro); }
+button:active { transform: scale(.97); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secundario { background: white; color: var(--verde); border: 2px solid var(--verde); }
+button.secundario:hover { background: var(--verde); color: white; }
+
+/* 7. FORMULÁRIO DE MASSAS: opções distribuídas em colunas. */
+fieldset { border: 1px solid #d7dcd7; border-radius: 6px; margin: 0 0 20px; padding: 16px; }
+legend { font-weight: bold; color: var(--verde); padding: 0 8px; }
+.opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+.opcoes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 10px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    background: #fdfcf8;
+    transition: background .15s, border-color .15s;
+}
+.opcoes label:hover { border-color: var(--verde-claro); }
+.opcoes label:has(input:checked) { background: #e3f1e8; border-color: var(--verde-claro); font-weight: bold; } /* Destaca a opção marcada. */
+input[type="checkbox"] { accent-color: var(--verde); }
+
+/*. CARRINHO E MENSAGENS */
+#itensPedido { padding-left: 0; list-style: none; }
+#itensPedido li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--borda);
+}
+#itensPedido button { padding: 5px 10px; font-size: .85rem; flex-shrink: 0; }
+/* Controle de quantidade: − 2 + e botão remover. */
+.controle { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.controle strong { min-width: 20px; text-align: center; }
+#itensPedido button.qtd { width: 32px; height: 32px; padding: 0; font-size: 1.1rem; line-height: 1; border-radius: 50%; }
+#itensPedido .controle button:last-child { margin-left: 6px; }
+#limpar { margin-top: 12px; }
+#formPedido { margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--borda); }
+#formPedido h3 { margin-top: 0; }
+#formPedido textarea { margin-bottom: 16px; }
+#formPedido label { font-weight: bold; font-size: .9rem; }
+#formPedido button { font-size: 1.05rem; padding: 12px 24px; }
+
+/* Comanda: tela grande e legível para mostrar ao garçom. */
+#comanda { border: 3px dashed var(--vermelho); border-radius: 10px; padding: 20px; background: #fffdf6; }
+#comanda h3 { margin-top: 0; color: var(--vermelho); text-align: center; font-size: 1.6rem; }
+#comanda .dica { text-align: center; }
+#dadosComanda { font-weight: bold; font-size: 1.15rem; text-align: center; }
+#itensComanda { font-size: 1.2rem; list-style: none; padding: 0; }
+#itensComanda li { padding: 8px 0; border-bottom: 1px dashed var(--borda); }
+#obsComanda { font-style: italic; }
+[hidden] { display: none !important; } /* Respeita o atributo hidden do HTML. */
+#aviso { position: sticky; bottom: 8px; background: var(--verde); color: white; text-align: center; border-radius: 6px; }
+#aviso:not(:empty) { padding: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .3); }
+
+/*. RODAPÉ */
+footer p { margin: 4px 0; }
+footer .pequeno { font-size: .85rem; color: #cfd8d2; }
+
+/*. RESPONSIVIDADE: regras aplicadas em telas de até 600 pixels. */
+@media (max-width: 600px) {
+    main { padding: 14px; }
+    header { padding: 24px 16px 20px; }
+    header img { width: 100px; height: 100px; }
+    header h1 { font-size: 2rem; }
+    nav { gap: 6px 16px; }
+    h2 { font-size: 1.6rem; }
+    .cartao, .painel { padding: 14px; }
+    #itensPedido li { flex-direction: column; align-items: flex-start; }
+    #comanda { padding: 14px; }
+}

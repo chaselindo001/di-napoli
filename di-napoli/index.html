@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cardápio digital da Pizzaria Di Napoli, de Matão - SP: pizzas, massas e pizza meio a meio.">
+    <title>Di Napoli | Cardápio Digital</title>
+    <!-- Fonte do Google Fonts usada nos títulos. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="Logo Di Napoli">
+        <h1>Di Napoli</h1>
+        <p class="subtitulo">Pizzas e massas &bull; Matão - SP</p>
+    </header>
+
+    <!-- Menu fixo no topo ao rolar a página. -->
+    <nav aria-label="Menu principal">
+        <a href="#pizzas">Pizzas</a>
+        <a href="#massas">Massas</a>
+        <a href="#pedido">Meu pedido (<span id="contador">0</span>)</a>
+    </nav>
+
+    <main>
+        <section class="introducao">
+            <h2>Bem-vindo à Di Napoli!</h2>
+            <p>Escolha sua pizza favorita ou monte uma massa do seu jeito.</p>
+            <p>Monte seu pedido aqui e mostre ao garçom.</p>
+            <p class="destaque">Valores e disponibilidade sob consulta.</p>
+        </section>
+
+        <!-- Seção de pizzas. -->
+        <section id="pizzas">
+            <h2>Nossas pizzas</h2>
+            <div class="filtros">
+                <label>Pesquisar sabor ou ingrediente
+                    <input type="search" id="busca" placeholder="Ex.: bacon">
+                </label>
+                <label>Categoria
+                    <select id="categoria">
+                        <option>Todas</option><option>Tradicionais</option>
+                        <option>Especiais</option><option>Premium</option>
+                        <option>Vegetarianas</option><option>Doces</option>
+                    </select>
+                </label>
+            </div>
+            <p id="resultado" aria-live="polite"></p>
+            <div id="listaPizzas" class="grade"></div>
+            <!-- Formulário para selecionar dois sabores diferentes. -->
+            <form id="formPizza" class="painel">
+                <h3>Pizza meio a meio</h3>
+                <p class="dica">Não consegue escolher? Junte dois sabores na mesma pizza.</p>
+                <div class="filtros">
+                    <label>Primeira metade<select id="metade1"></select></label>
+                    <label>Segunda metade<select id="metade2"></select></label>
+                </div>
+                <button type="submit">Adicionar meio a meio</button>
+            </form>
+        </section>
+
+        <!-- Seção de massas -->
+        <section id="massas">
+            <h2>Monte sua massa</h2>
+            <form id="formMassa" class="painel">
+                <fieldset>
+                    <legend>1. Escolha até duas massas</legend>
+                    <div id="opcoesMassas" class="opcoes"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>2. Escolha seus ingredientes</legend>
+                    <div id="opcoesIngredientes" class="opcoes"></div>
+                </fieldset>
+                <fieldset>
+                    <legend>3. Escolha até dois molhos</legend>
+                    <div id="opcoesMolhos" class="opcoes"></div>
+                </fieldset>
+                <button type="submit">Adicionar massa ao pedido</button>
+            </form>
+        </section>
+
+        <!-- Carrinho. -->
+        <section id="pedido" class="painel">
+            <h2>Meu pedido</h2>
+            <ul id="itensPedido"></ul>
+            <button id="limpar" type="button" class="secundario">Limpar pedido</button>
+
+            <!-- Dados do cliente para o garçom saber de quem é o pedido. -->
+            <form id="formPedido">
+                <h3>Seus dados</h3>
+                <div class="filtros">
+                    <label>Seu nome
+                        <input type="text" id="nome" placeholder="Ex.: Maria" maxlength="40" required>
+                    </label>
+                    <label>Como vai ser?
+                        <select id="tipo">
+                            <option>Comer aqui</option>
+                            <option>Para levar</option>
+                        </select>
+                    </label>
+                    <label id="campoMesa">Número da mesa
+                        <input type="number" id="mesa" min="1" max="99" placeholder="Ex.: 5">
+                    </label>
+                </div>
+                <label>Observações
+                    <textarea id="obs" rows="3" maxlength="200" placeholder="Ex.: sem cebola, borda recheada..."></textarea>
+                </label>
+                <button type="submit" id="finalizar">Finalizar pedido</button>
+            </form>
+
+            <!-- Comanda: aparece depois de finalizar, para mostrar ao garçom. -->
+            <div id="comanda" hidden>
+                <h3>Comanda Di Napoli</h3>
+                <p class="dica">Mostre esta tela ao garçom.</p>
+                <p id="dadosComanda"></p>
+                <ul id="itensComanda"></ul>
+                <p id="obsComanda"></p>
+                <button id="editar" type="button" class="secundario">Voltar e editar pedido</button>
+            </div>
+        </section>
+        <p id="aviso" role="status"></p>
+    </main>
+    <footer>
+        <p><strong>Di Napoli</strong> — Pizzas e massas</p>
+        <p>Matão - SP</p>
+        <p class="pequeno">Confirme preços, tamanhos, ingredientes e disponibilidade com a pizzaria.</p>
+    </footer>
+</body>
+</html>
