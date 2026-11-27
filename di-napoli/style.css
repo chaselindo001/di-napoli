@@ -57,7 +57,7 @@ nav {
     background-color: var(--verde);
     box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
 }
-nav a { color: white; text-decoration: none; font-weight: bold; padding: 4px 2px; border-bottom: 2px solid transparent; }
+nav a { color: white; text-decoration: none; font-weight: bold; padding: 10px 6px; /* Área de toque maior no celular. */ border-bottom: 2px solid transparent; }
 nav a:hover { border-bottom-color: var(--dourado); }
 
 /* . CONTEÚDO: max-width evita linhas muito largas; auto centraliza. */
@@ -88,6 +88,7 @@ input[type="search"], input[type="text"], input[type="number"], select, textarea
     border: 1px solid #b8c0b8;
     border-radius: 6px;
     font: inherit; /* Usa a fonte definida no body. */
+    font-size: 16px; /* Abaixo de 16px o iPhone dá zoom sozinho ao tocar no campo. */
     font-weight: normal;
     background: white;
 }
@@ -162,7 +163,7 @@ legend { font-weight: bold; color: var(--verde); padding: 0 8px; }
 }
 .opcoes label:hover { border-color: var(--verde-claro); }
 .opcoes label:has(input:checked) { background: #e3f1e8; border-color: var(--verde-claro); font-weight: bold; } /* Destaca a opção marcada. */
-input[type="checkbox"] { accent-color: var(--verde); }
+input[type="checkbox"] { accent-color: var(--verde); width: 20px; height: 20px; flex-shrink: 0; }
 
 /*. CARRINHO E MENSAGENS */
 #itensPedido { padding-left: 0; list-style: none; }
@@ -174,11 +175,11 @@ input[type="checkbox"] { accent-color: var(--verde); }
     padding: 10px 0;
     border-bottom: 1px dashed var(--borda);
 }
-#itensPedido button { padding: 5px 10px; font-size: .85rem; flex-shrink: 0; }
+#itensPedido button { padding: 10px 14px; font-size: .9rem; flex-shrink: 0; }
 /* Controle de quantidade: − 2 + e botão remover. */
 .controle { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .controle strong { min-width: 20px; text-align: center; }
-#itensPedido button.qtd { width: 32px; height: 32px; padding: 0; font-size: 1.1rem; line-height: 1; border-radius: 50%; }
+#itensPedido button.qtd { width: 40px; height: 40px; padding: 0; font-size: 1.1rem; line-height: 1; border-radius: 50%; }
 #itensPedido .controle button:last-child { margin-left: 6px; }
 #limpar { margin-top: 12px; }
 #formPedido { margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--borda); }
@@ -196,8 +197,27 @@ input[type="checkbox"] { accent-color: var(--verde); }
 #itensComanda li { padding: 8px 0; border-bottom: 1px dashed var(--borda); }
 #obsComanda { font-style: italic; }
 [hidden] { display: none !important; } /* Respeita o atributo hidden do HTML. */
-#aviso { position: sticky; bottom: 8px; background: var(--verde); color: white; text-align: center; border-radius: 6px; }
+#aviso { position: sticky; bottom: 76px; /* Fica acima do botão flutuante. */ background: var(--verde); color: white; text-align: center; border-radius: 6px; }
 #aviso:not(:empty) { padding: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .3); }
+
+/*. BOTÃO FLUTUANTE: position fixed mantém o botão sempre visível no canto da tela. */
+#botaoPedido {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 24px;
+    background: var(--vermelho);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+#botaoPedido:hover { background: var(--vermelho-escuro); }
 
 /*. RODAPÉ */
 footer p { margin: 4px 0; }
@@ -209,9 +229,25 @@ footer .pequeno { font-size: .85rem; color: #cfd8d2; }
     header { padding: 24px 16px 20px; }
     header img { width: 100px; height: 100px; }
     header h1 { font-size: 2rem; }
-    nav { gap: 6px 16px; }
+    nav { gap: 0 14px; padding: 4px 8px; }
     h2 { font-size: 1.6rem; }
     .cartao, .painel { padding: 14px; }
     #itensPedido li { flex-direction: column; align-items: flex-start; }
     #comanda { padding: 14px; }
+
+    /* Cards compactos: texto à esquerda e botão à direita, para a lista não ficar enorme. */
+    .grade { gap: 10px; }
+    .cartao {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "cat cat" "nome botao" "ing botao";
+        column-gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+    }
+    .cartao small { grid-area: cat; }
+    .cartao h3 { grid-area: nome; margin: 2px 0; font-size: 1.1rem; }
+    .cartao p { grid-area: ing; margin: 0; font-size: .85rem; }
+    .cartao button { grid-area: botao; margin: 0; min-height: 44px; }
+    .cartao:hover { transform: none; }
 }

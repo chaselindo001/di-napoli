@@ -266,10 +266,26 @@ function criarBotaoQtd(texto, rotulo, acao) {
     return botao;
 }
 
+// Controla o botão flutuante "Ver pedido".
+let pedidoVisivel = false; // Fica true enquanto a seção do pedido aparece na tela.
+function atualizarBotaoFlutuante() {
+    const botao = document.getElementById("botaoPedido");
+    document.getElementById("contadorFlutuante").textContent = totalItens();
+    botao.hidden = pedido.length === 0 || pedidoVisivel;
+}
+// IntersectionObserver avisa quando um elemento entra ou sai da tela.
+if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entradas) {
+        pedidoVisivel = entradas[0].isIntersecting;
+        atualizarBotaoFlutuante();
+    }).observe(document.getElementById("pedido"));
+}
+
 function atualizarPedido() {
     const lista = document.getElementById("itensPedido");
     lista.innerHTML = "";
     document.getElementById("contador").textContent = totalItens();
+    atualizarBotaoFlutuante();
     for (let i = 0; i < pedido.length; i++) {
         const linha = document.createElement("li");
         const descricao = document.createElement("span");
